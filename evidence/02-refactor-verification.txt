@@ -1,0 +1,39 @@
+$ npm test (sau khi tách server/bookings.js tại commit 791bbe9)
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (530.9712ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (18.345ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (43.2065ms)
+✔ hai lịch liền kề đều được nhận (38.4281ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (47.85ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (21.5991ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (51.5215ms)
+✔ hủy lịch không tồn tại trả 404 (7.8465ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (29.1793ms)
+✔ GET /api/bookings?owner lọc đúng chủ lịch và giữ thứ tự ngày giờ (590.4045ms)
+✔ POST /api/bookings với skipConflicts=true chỉ tạo các tuần trống (56.0737ms)
+✔ POST /api/bookings lặp trùng toàn bộ tuần trả 409 không có partialConflict và weeks ngoài 2..12 trả 400 (58.2315ms)
+✔ PATCH /api/bookings/:id/cancel với scope=following hủy từ buổi chọn trở đi và chừa buổi đã qua (84.5696ms)
+✔ GET /api/rooms?date bỏ qua lịch đã hủy và cho đặt lại khung giờ đã mở (52.5671ms)
+✔ đường API không tồn tại trả 404 (4.3548ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1193.3562
+
+$ git status -s (ngay sau khi tách tệp, trước khi commit)
+ M server/index.js
+?? server/bookings.js
+
+$ git diff --stat -- tests
+(trống)
+
+$ git diff --stat (trước khi commit refactor)
+ server/index.js | 161 ++------------------------------------------------------
+ 1 file changed, 3 insertions(+), 158 deletions(-)

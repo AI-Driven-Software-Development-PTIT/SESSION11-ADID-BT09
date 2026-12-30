@@ -1,0 +1,37 @@
+=== 1. Làm hỏng TRƯỚC khi viết thêm test (bỏ WHERE b.owner = ? ở GET /api/bookings) ===
+$ npm test
+✔ đặt được một lịch hợp lệ (573.3019ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (16.3696ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (40.0302ms)
+✔ hai lịch liền kề đều được nhận (39.2849ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (46.1014ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (23.6296ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (48.3876ms)
+✔ hủy lịch không tồn tại trả 404 (8.3239ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (36.7382ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+(Exit code: 0 -> bộ test cũ không phát hiện lỗi lọc theo owner)
+
+=== 2. Làm hỏng từng chỗ SAU khi thêm tests/booking-characterization.test.js ===
+
+[M1] Bỏ lọc WHERE b.owner = ? ở GET /api/bookings
+✖ GET /api/bookings?owner lọc đúng chủ lịch và giữ thứ tự ngày giờ
+ℹ tests 15 | pass 14 | fail 1
+AssertionError: actual: 6, expected: 2 (Exit code: 1)
+
+[M2] Bỏ kiểm tra !skipConflicts ở POST /api/bookings
+✖ POST /api/bookings với skipConflicts=true chỉ tạo các tuần trống
+ℹ tests 15 | pass 14 | fail 1
+AssertionError: actual: 409, expected: 201 (Exit code: 1)
+
+[M3] Bỏ lọc isBookingNotStarted ở nhánh scope=following
+✖ PATCH /api/bookings/:id/cancel với scope=following hủy từ buổi chọn trở đi và chừa buổi đã qua
+ℹ tests 15 | pass 14 | fail 1
+AssertionError: actual: [ 15, 16, 17 ], expected: [ 17 ] (Exit code: 1)
+
+[M4] Bỏ điều kiện AND status = 'booked' ở GET /api/rooms?date
+✖ GET /api/rooms?date bỏ qua lịch đã hủy và cho đặt lại khung giờ đã mở
+ℹ tests 15 | pass 14 | fail 1
+AssertionError: actual: [ { startTime: '09:00', endTime: '10:00' } ], expected: [] (Exit code: 1)
